@@ -1,0 +1,101 @@
+.container {
+  @include flex-column;
+  gap: $space-3;
+  padding: $space-4;
+  background: $color-white;
+  border-top: 1px solid $color-gray-100;
+  border-bottom: 1px solid $color-gray-100;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: $color-gray-800;
+
+  h3 {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+  }
+
+  :global(svg) {
+    color: $color-brand-accent;
+  }
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-gray-500;
+  line-height: $line-height-relaxed;
+}
+
+.form {
+  @include flex-column;
+  gap: $space-3;
+}
+
+.field {
+  @include flex-column;
+  gap: $space-1;
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-gray-600;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: $space-3;
+  color: $color-gray-400;
+  pointer-events: none;
+}
+
+.input {
+  @include input-base;
+  padding-left: 36px;
+  font-size: $font-size-sm;
+}
+
+.submitBtn {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  gap: $space-2;
+  width: 100%;
+  height: 36px;
+  background: $color-brand-primary;
+  color: $color-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-base;
+  transition: background $transition-fast, transform $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-brand-surface;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

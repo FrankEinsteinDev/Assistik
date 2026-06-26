@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Assistik",
+  "version": "0.1.0",
+  "description": "Herramienta de reclutamiento automatizado para TikTok LIVE Backstage.",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://live-backstage.tiktok.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://live-backstage.tiktok.com/*"],
+      "js": ["src/content/backstage-scanner.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "public/icons/icon-16.png",
+    "48": "public/icons/icon-48.png",
+    "128": "public/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Assistik"
+  }
+}

@@ -1,0 +1,133 @@
+.container {
+  @include flex-center;
+  min-height: calc(100vh - $header-height);
+  padding: $space-6;
+}
+
+.card {
+  @include flex-column;
+  @include card-base;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  padding: $space-8 $space-6;
+  gap: $space-3;
+}
+
+.iconWrapper {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  background: $color-gray-50;
+  border-radius: $radius-lg;
+  color: $color-brand-primary;
+  margin-bottom: $space-1;
+}
+
+.heading {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-gray-900;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-gray-500;
+  text-align: center;
+  line-height: $line-height-relaxed;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  width: 100%;
+  padding: $space-2 $space-3;
+  background: $color-error-bg;
+  color: $color-error;
+  border-radius: $radius-base;
+  font-size: $font-size-sm;
+  border: 1px solid rgba($color-error, 0.15);
+}
+
+.form {
+  @include flex-column;
+  width: 100%;
+  gap: $space-4;
+  margin-top: $space-2;
+}
+
+.field {
+  @include flex-column;
+  gap: $space-1;
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-gray-600;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: $space-3;
+  color: $color-gray-400;
+  pointer-events: none;
+}
+
+.input {
+  @include input-base;
+  padding-left: 36px;
+}
+
+.submitBtn {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  gap: $space-2;
+  width: 100%;
+  height: 40px;
+  background: $color-brand-primary;
+  color: $color-white;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-base;
+  transition: background $transition-fast, transform $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-brand-surface;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer {
+  font-size: $font-size-xs;
+  color: $color-gray-400;
+  margin-top: $space-2;
+}

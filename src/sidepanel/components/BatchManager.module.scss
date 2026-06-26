@@ -1,0 +1,117 @@
+.container {
+  @include flex-column;
+  padding: $space-4;
+  gap: $space-4;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: $color-gray-800;
+
+  h2 {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-gray-500;
+  line-height: $line-height-relaxed;
+}
+
+.dropZone {
+  @include flex-column;
+  @include flex-center;
+  gap: $space-3;
+  padding: $space-8 $space-4;
+  border: 2px dashed $color-gray-200;
+  border-radius: $radius-lg;
+  background: $color-gray-50;
+  color: $color-gray-400;
+  cursor: pointer;
+  transition: all $transition-smooth;
+
+  &:hover {
+    border-color: $color-gray-300;
+    background: $color-white;
+    color: $color-gray-500;
+  }
+}
+
+.dropZoneActive {
+  border-color: $color-brand-accent;
+  background: rgba($color-brand-accent, 0.04);
+  color: $color-brand-accent;
+}
+
+.dropLabel {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+}
+
+.dropHint {
+  font-size: $font-size-xs;
+  color: $color-gray-300;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wider;
+}
+
+.fileButton {
+  @include button-reset;
+  @include focus-ring;
+  display: inline-flex;
+  padding: $space-2 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-brand-accent;
+  border: 1px solid $color-brand-accent;
+  border-radius: $radius-base;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $color-brand-accent;
+    color: $color-white;
+  }
+}
+
+.fileInput {
+  display: none;
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+  color: $color-brand-accent;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.statsBar {
+  @include flex-between;
+  padding: $space-3 $space-4;
+  background: $color-success-bg;
+  border-radius: $radius-base;
+  border: 1px solid rgba($color-success, 0.15);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $font-size-sm;
+  color: $color-gray-600;
+
+  strong {
+    color: $color-gray-800;
+    font-weight: $font-weight-semibold;
+  }
+
+  :global(svg) {
+    color: $color-success;
+  }
+}

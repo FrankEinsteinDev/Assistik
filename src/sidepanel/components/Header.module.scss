@@ -1,0 +1,67 @@
+.header {
+  @include flex-between;
+  padding: $space-3 $space-4;
+  height: $header-height;
+  background: $color-brand-primary;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.logoMark {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  background: $color-brand-accent;
+  border-radius: $radius-md;
+  color: $color-white;
+  flex-shrink: 0;
+}
+
+.brandText {
+  @include flex-column;
+  gap: 1px;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  letter-spacing: $letter-spacing-wide;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+  color: $color-gray-400;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.email {
+  font-size: $font-size-xs;
+  color: $color-gray-300;
+  @include text-ellipsis;
+  max-width: 120px;
+}
+
+.roleBadge {
+  @include badge($color-brand-accent, $color-white);
+  font-size: 9px;
+  padding: 2px 6px;
+}

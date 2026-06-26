@@ -1,0 +1,62 @@
+.container {
+  @include flex-center;
+  gap: $space-4;
+  padding: $space-4 $space-6;
+  background: linear-gradient(135deg, $color-brand-primary, $color-brand-surface);
+  border-radius: $radius-lg;
+  margin: $space-4;
+}
+
+.ring {
+  position: relative;
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.trackCircle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 3;
+}
+
+.progressCircle {
+  fill: none;
+  stroke: $color-brand-accent;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 125.6;
+  transition: stroke-dashoffset 100ms linear;
+}
+
+.countdown {
+  position: absolute;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  font-variant-numeric: tabular-nums;
+}
+
+.info {
+  @include flex-column;
+  gap: 2px;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+}
+
+.hint {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: $line-height-normal;
+}

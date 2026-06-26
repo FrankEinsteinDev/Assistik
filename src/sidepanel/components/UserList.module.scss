@@ -1,0 +1,193 @@
+.container {
+  @include flex-column;
+  gap: $space-3;
+  padding: $space-4;
+}
+
+.batchNav {
+  @include flex-center;
+  gap: $space-3;
+}
+
+.navBtn {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-base;
+  color: $color-gray-500;
+  background: $color-gray-50;
+  border: 1px solid $color-gray-100;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-gray-100;
+    color: $color-gray-700;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.batchLabel {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-gray-700;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+}
+
+.actionBtn {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  gap: $space-1;
+  height: 34px;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-gray-600;
+  background: $color-white;
+  border: 1px solid $color-gray-200;
+  border-radius: $radius-base;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-gray-50;
+    border-color: $color-gray-300;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.actionBtnPrimary {
+  background: $color-brand-primary;
+  color: $color-white;
+  border-color: $color-brand-primary;
+
+  &:hover:not(:disabled) {
+    background: $color-brand-surface;
+    border-color: $color-brand-surface;
+  }
+}
+
+.statsRow {
+  display: flex;
+  gap: $space-3;
+  padding: $space-2 $space-3;
+  background: $color-gray-50;
+  border-radius: $radius-base;
+  justify-content: center;
+}
+
+.statItem {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: var(--stat-color, $color-gray-500);
+  letter-spacing: $letter-spacing-wide;
+}
+
+.list {
+  @include flex-column;
+  @include custom-scrollbar;
+  gap: 1px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: $color-gray-100;
+  border-radius: $radius-md;
+  border: 1px solid $color-gray-100;
+}
+
+.userRow {
+  @include flex-between;
+  padding: $space-2 $space-3;
+  background: $color-white;
+  min-height: 36px;
+  transition: background $transition-fast;
+
+  &:first-child {
+    border-radius: $radius-md $radius-md 0 0;
+  }
+  &:last-child {
+    border-radius: 0 0 $radius-md $radius-md;
+  }
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-width: 0;
+  flex: 1;
+
+  :global(svg) {
+    color: $color-gray-400;
+    flex-shrink: 0;
+  }
+}
+
+.username {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-gray-700;
+  @include text-ellipsis;
+}
+
+.userActions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+}
+
+.statusLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.copyBtn {
+  @include button-reset;
+  @include flex-center;
+  width: 22px;
+  height: 22px;
+  border-radius: $radius-sm;
+  color: $color-gray-400;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $color-gray-100;
+    color: $color-brand-accent;
+  }
+}
+
+// ── Status-specific styles ──
+.statusPending {
+  .statusLabel { color: $color-warning; }
+}
+
+.statusValid {
+  background: rgba($color-success, 0.03);
+  .statusLabel { color: $color-success; }
+  .username { color: $color-gray-900; font-weight: $font-weight-semibold; }
+}
+
+.statusInvalid {
+  opacity: 0.6;
+  .statusLabel { color: $color-gray-400; }
+}
+
+.statusMessaged {
+  .statusLabel { color: $color-info; }
+  .username { color: $color-gray-500; text-decoration: line-through; }
+}
